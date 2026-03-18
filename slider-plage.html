@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slider - Nos looks de plage</title>
+  <link rel="stylesheet" href="slider-plage.css">
+</head>
+<body>
+
+  <!-- ── Slideshow ──────────────────────────────────────── -->
+  <div class="slideshow">
+
+    <div class="slideshow__track">
+
+      <!-- Slide 01 -->
+      <div class="slide slider">
+        <div class="slider__content">
+          <div class="slider__bg-polygon">
+            <img src="img/polygon-bg.svg" alt="">
+          </div>
+          <div class="slider__heading">
+            <p>Nos looks <span>de plage</span></p>
+          </div>
+          <div class="slider__buttons">
+            <a href="https://www.lahalle.com/femme" class="slider__btn">Femme</a>
+            <a href="https://www.lahalle.com/homme" class="slider__btn">Homme</a>
+            <a href="https://www.lahalle.com/univers-chaussures" class="slider__btn">Chaussures</a>
+            <a href="https://www.lahalle.com/fille" class="slider__btn">Fille</a>
+            <a href="https://www.lahalle.com/garcon" class="slider__btn">Garçon</a>
+            <a href="https://www.lahalle.com/bebe" class="slider__btn">Bébé</a>
+          </div>
+        </div>
+        <div class="slider__image">
+          <img src="img/slider-plage.png" alt="Nos looks de plage">
+        </div>
+      </div>
+
+      <!-- Slide 02 -->
+      <div class="slide slider slider--promo">
+        <div class="slider__content">
+          <p class="slider__subtitle">Collection d'été</p>
+          <div class="slider__promo">
+            <span class="slider__promo-number">-30</span>
+            <div class="slider__promo-percent"><span>%</span></div>
+          </div>
+          <p class="slider__tagline">
+            <span class="line1">Sur votre</span>
+            <span class="line2">robe préférée</span>
+          </p>
+          <a href="https://www.lahalle.com/robe-combinaison-femme-scf_010900" class="slider__btn">J'en profite !</a>
+        </div>
+        <div class="slider__image">
+          <img src="img/slider-ete.png" alt="Collection d'été">
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Flèche précédent -->
+    <button class="slideshow__arrow slideshow__arrow--prev" aria-label="Précédent">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+
+    <!-- Flèche suivant -->
+    <button class="slideshow__arrow slideshow__arrow--next" aria-label="Suivant">
+      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+
+    <!-- Dots -->
+    <div class="slideshow__dots">
+      <button class="dot dot--active" data-index="0"></button>
+      <button class="dot" data-index="1"></button>
+    </div>
+
+  </div>
+
+  <!-- ── Bannières statiques ─────────────────────────────── -->
+  <div class="banners">
+
+    <!-- Bannière 01 -->
+    <div class="slider">
+      <div class="slider__content">
+        <div class="slider__bg-polygon">
+          <img src="img/polygon-bg.svg" alt="">
+        </div>
+        <div class="slider__heading">
+          <p>Nos looks <span>de plage</span></p>
+        </div>
+        <div class="slider__buttons">
+          <a href="https://www.lahalle.com/femme" class="slider__btn">Femme</a>
+          <a href="https://www.lahalle.com/homme" class="slider__btn">Homme</a>
+          <a href="https://www.lahalle.com/univers-chaussures" class="slider__btn">Chaussures</a>
+          <a href="https://www.lahalle.com/fille" class="slider__btn">Fille</a>
+          <a href="https://www.lahalle.com/garcon" class="slider__btn">Garçon</a>
+          <a href="https://www.lahalle.com/bebe" class="slider__btn">Bébé</a>
+        </div>
+      </div>
+      <div class="slider__image">
+        <img src="img/slider-plage.png" alt="Nos looks de plage">
+      </div>
+    </div>
+
+    <!-- Bannière 02 -->
+    <div class="slider slider--promo">
+      <div class="slider__content">
+        <p class="slider__subtitle">Collection d'été</p>
+        <div class="slider__promo">
+          <span class="slider__promo-number">-30</span>
+          <div class="slider__promo-percent"><span>%</span></div>
+        </div>
+        <p class="slider__tagline">
+          <span class="line1">Sur votre</span>
+          <span class="line2">robe préférée</span>
+        </p>
+        <a href="https://www.lahalle.com/robe-combinaison-femme-scf_010900" class="slider__btn">J'en profite !</a>
+      </div>
+      <div class="slider__image">
+        <img src="img/slider-ete.png" alt="Collection d'été">
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const track  = document.querySelector('.slideshow__track');
+    const dots   = document.querySelectorAll('.dot');
+    const total  = dots.length;
+    let current  = 0;
+
+    function goTo(index) {
+      current = (index + total) % total;
+      track.style.transform = `translateX(-${current * 100}%)`;
+      dots.forEach((d, i) => d.classList.toggle('dot--active', i === current));
+    }
+
+    let timer = setInterval(() => goTo(current + 1), 4000);
+
+    function resetTimer() {
+      clearInterval(timer);
+      timer = setInterval(() => goTo(current + 1), 4000);
+    }
+
+    document.querySelector('.slideshow__arrow--prev').addEventListener('click', () => { goTo(current - 1); resetTimer(); });
+    document.querySelector('.slideshow__arrow--next').addEventListener('click', () => { goTo(current + 1); resetTimer(); });
+    dots.forEach(dot => dot.addEventListener('click', () => { goTo(Number(dot.dataset.index)); resetTimer(); }));
+  </script>
+
+</body>
+</html>

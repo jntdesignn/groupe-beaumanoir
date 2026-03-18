@@ -1,0 +1,347 @@
+@font-face {
+  font-family: 'Poppins';
+  src: url('font/Poppins-Regular.ttf') format('truetype');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('font/Poppins-Medium.ttf') format('truetype');
+  font-weight: 500;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('font/Poppins-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('font/Poppins-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('font/Poppins-Black.ttf') format('truetype');
+  font-weight: 900;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ── Slideshow wrapper ───────────────────────────────────── */
+.slideshow {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.slideshow__track {
+  display: flex;
+  transition: transform 0.6s ease;
+}
+
+/* Flèches */
+.slideshow__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background-color: rgba(0, 0, 0, 0.35);
+  border: none;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.slideshow__arrow:hover {
+  background-color: rgba(0, 0, 0, 0.65);
+}
+
+.slideshow__arrow--prev { left: 16px; }
+.slideshow__arrow--next { right: 16px; }
+
+.slideshow__arrow svg {
+  width: 20px;
+  height: 20px;
+  stroke: #ffffff;
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Dots */
+.slideshow__dots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background-color: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.2s;
+}
+
+.dot--active {
+  background-color: #ffffff;
+}
+
+/* ── Bannières statiques en dessous ──────────────────────── */
+.banners {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-top: 32px;
+}
+
+/* ── Slider ──────────────────────────────────────────────── */
+.slide {
+  flex: 0 0 100%;
+}
+
+.slider {
+  display: flex;
+  width: 100%;
+  height: 650px;
+  overflow: hidden;
+}
+
+/* Partie gauche (contenu) */
+.slider__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(32px, 5vw, 80px);
+  flex: 0 0 49.2%;
+  padding: clamp(32px, 4vw, 64px) clamp(16px, 3vw, 48px);
+  background-color: #0055b8;
+  overflow: hidden;
+}
+
+/* Polygone décoratif */
+.slider__bg-polygon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.slider__bg-polygon img {
+  width: 200%;
+  height: 160%;
+  object-fit: contain;
+  transform: rotate(-15deg);
+  opacity: 0.9;
+}
+
+/* Titre */
+.slider__heading {
+  position: relative;
+  z-index: 1;
+}
+
+.slider__heading p {
+  font-size: clamp(28px, 4.5vw, 64px);
+  font-weight: 800;
+  color: #ffffff;
+  text-align: center;
+  line-height: 1.1;
+}
+
+/* Surlignage rose sur "de plage" */
+.slider__heading span {
+  position: relative;
+  display: inline-block;
+}
+
+.slider__heading span::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #e81f76;
+  z-index: -1;
+}
+
+/* Boutons filtres */
+.slider__buttons {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(10px, 1.5vw, 24px) clamp(8px, 1vw, 16px);
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 749px;
+}
+
+.slider__btn {
+  padding: clamp(10px, 1.2vw, 16px) clamp(24px, 4vw, 64px);
+  background-color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #000000;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.slider__btn:hover {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+/* Partie droite (image) */
+.slider__image {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.slider__image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── Slider 02 — Variante promo ──────────────────────────── */
+
+.slider--promo .slider__content {
+  background-color: #e81f76;
+  gap: 2px;
+}
+
+/* Sous-titre "COLLECTION D'ÉTÉ" */
+.slider__subtitle {
+  font-size: clamp(20px, 3vw, 48px);
+  font-weight: 600;
+  color: #ffffff;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Bloc -30% */
+.slider__promo {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+}
+
+.slider__promo-number {
+  font-size: clamp(80px, 14vw, 200px);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.slider__promo-percent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(32px, 4vw, 62px);
+  height: clamp(32px, 4vw, 62px);
+  background-color: #0055b8;
+  border-radius: 50%;
+  margin-top: clamp(8px, 1vw, 16px);
+  margin-left: -30px;
+  flex-shrink: 0;
+}
+
+.slider__promo-percent span {
+  font-size: clamp(18px, 2.8vw, 42px);
+  font-weight: 500;
+  color: #ffffff;
+  line-height: 1;
+}
+
+/* Tagline "SUR VOTRE / ROBE PRÉFÉRÉE" */
+.slider__tagline {
+  text-align: center;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.slider__tagline .line1 {
+  display: block;
+  font-size: clamp(22px, 4vw, 64px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.slider__tagline .line2 {
+  display: block;
+  font-size: clamp(28px, 5vw, 80px);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 40px;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  .slider {
+    height: 500px;
+  }
+
+  .slider__content {
+    flex: 0 0 55%;
+  }
+}
+
+@media (max-width: 600px) {
+  .slider {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .slider__content {
+    order: 1;
+    flex: none;
+    width: 100%;
+    padding: 48px 24px;
+    gap: 40px;
+  }
+
+  .slider__image {
+    order: 2;
+    flex: none;
+    width: 100%;
+    height: 300px;
+  }
+
+  .slider__image img {
+    object-position: center top;
+  }
+}
